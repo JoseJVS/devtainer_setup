@@ -1,9 +1,13 @@
 {
-  "theme": "dark",
-  "editorMode": "vim",
+  "env": {
+    "ENABLE_LSP_TOOL": "1",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
   "permissions": {
     "defaultMode": "auto"
   },
+  "enableWorkflows": true,
+  "workflowSizeGuideline": "small",
   "enabledPlugins": {
     "cc-plugin-you-should-know@builtin": true,
     "superpowers@anthropic-plugin-directory": true,
@@ -11,19 +15,14 @@
     "skill-creator@anthropic-plugin-directory": true,
     "code-simplifier@anthropic-plugin-directory": true,
     "claude-md-management@anthropic-plugin-directory": true,
-    "pyright-lsp@claude-plugins-official": true,
     "explanatory-output-style@anthropic-plugin-directory": true,
     "remember@claude-plugins-official": true,
     "clangd-lsp@claude-plugins-official": true
   },
+  "outputStyle": "Explanatory",
   "effortLevel": "medium",
   "ultracode": true,
-  "enableWorkflows": true,
-  "workflowSizeGuideline": "medium",
-  "verbose": false,
-  "outputStyle": "Explanatory",
-  "env": {
-    "ENABLE_LSP_TOOL": "1",
-    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
-  }
+  "theme": "dark",
+  "editorMode": "vim",
+  "verbose": false
 }
