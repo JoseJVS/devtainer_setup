@@ -1,6 +1,6 @@
 # Test scenarios for the hot-path-analysis skill
 
-Build the fixtures with `bash build.sh <dir>`. Run each scenario once without the skill (baseline) and once with it, with agents that may not compile, then judge both reports against the ground truth. Timing agents run one at a time.
+Script tests first: `python3 tests/fn_diff_test.py` (fn_diff's objdump parsing on synthetic text: layout-only differences of printed targets compare equal, callee changes do not; exit 0 = passed). Then build the fixtures with `bash build.sh <dir>`. Run each scenario once without the skill (baseline) and once with it, with agents that may not compile, then judge both reports against the ground truth. Timing agents run one at a time.
 
 | Scenario | Fixture | Task given | Ground truth |
 |---|---|---|---|

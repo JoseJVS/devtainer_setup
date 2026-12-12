@@ -25,7 +25,8 @@ body sizes (instruction counts without padding). Exit 0 if nothing differs, 1 ot
 import argparse, re, subprocess, sys
 
 PAD = re.compile(r'^((data16|cs|ds|rex\S*)\s+)*(nop[wlq]?|xchg\s+%ax,%ax|int3)\b')
-RELOC = re.compile(r'^\s*[0-9a-f]+:\s+R_X86_64_\w+\s+(\S+?)([-+]0x[0-9a-f]+)?$')
+# relocation line; -C demangles the symbol, which may contain spaces
+RELOC = re.compile(r'^\s*[0-9a-f]+:\s+R_X86_64_\w+\s+(.+?)([-+]0x[0-9a-f]+)?$')
 
 def strip_pad(bodies):
     return [[i for i in b if not PAD.match(i)] for b in bodies]
@@ -33,6 +34,10 @@ def strip_pad(bodies):
 def functions(path, normalize, renames=()):
     out = subprocess.run(['objdump', '-drC', '--no-show-raw-insn', path],
                          capture_output=True, text=True, check=True).stdout
+    return parse(out, normalize, renames)
+
+def parse(out, normalize, renames=()):
+    """Function name -> list of normalized bodies, from `objdump -drC` text."""
     res, name, body = {}, None, []
     def close():
         if name is not None:
@@ -53,7 +58,9 @@ def functions(path, normalize, renames=()):
             if normalize:
                 sym = re.sub(r'^\.L\w*?\d+$', '.L', sym)           # .LC5, .LC12: numbering only
                 addend = ''
-            body[-1] = re.sub(r'<[^<>]*>$', '', body[-1]).rstrip() + f' ->{sym}{addend}'
+            # the printed target (layout-dependent in a .o; may hold template
+            # brackets) gives way to the relocation's symbol
+            body[-1] = re.sub(r' <.*>$', '', body[-1]).rstrip() + f' ->{sym}{addend}'
             continue
         if not re.match(r'^\s*[0-9a-f]+:', line):
             continue
@@ -111,4 +118,5 @@ def main():
         print(f'ONLY_B           {size(b[n]):6d}  {n[:200]}')
     sys.exit(1 if diff or only_a or only_b else 0)
 
-main()
+if __name__ == '__main__':
+    main()
