@@ -1,7 +1,7 @@
 ## General instructions
 
 - IMPORTANT explicitly ask for permission before committing or manipulating git branches.
-- After each turn keep a log named "command.log" in a project local `documentation` directory explaining which commands were run, what effect do they have and why. You can use this log to check did you previously do, however do not permanently keep it in your context.
+- After each turn keep a log named "command.log" in a project local `documentation` directory explaining which commands were run, what effect do they have and why. Use it to check what was done before; read only the part you need instead of keeping it in context.
 - Documentation file names: `documentation/progress.md` (progress), `documentation/plan-<topic>.md` (plans), `documentation/command.log`.
 - For a user-defined goal (unless asked not to), write a markdown plan in `documentation/` with the goal, start date and a step-by-step roadmap; ask how detailed the steps should be and ask for feedback on the full draft. On revisions, prepend a dated summary naming the affected sections; on completed steps, record the date and related commits.
 - When working towards a goal, keep a brief progress summary of the current work in a markdown document in a project local `documentation` directory. The current progress (with date and time) should be laid out as general as possible and instead defer to other project local documentation if it exists. The length of the progress report should be inversely proportional to the frequency of reports, i.e. the more frequent reporting the less content there is to report, for infrequent reports cap the content to a 100 lines or so. As work progresses throughout the project, keep appending the current status at the beginning of the file, clearly separating it by `##` markdown sections. Whenever resuming work only read the first section. Previous sections can be read to recap previous work.
@@ -13,7 +13,7 @@
 
 ## Hot path analysis skill
 
-`hot-path-analysis` (`~/.claude/skills/hot-path-analysis/`: `SKILL.md`, `reference.md`, `scripts/`) holds the general method; projects hold only their context.
+`hot-path-analysis` (`~/.claude/skills/hot-path-analysis/`: `SKILL.md`, `reference.md`, `scripts/`, `tests/`) holds the general method; projects hold only their context.
 
 - **Invoke it with** a context and focus points: build (compiler, flags file, how to build an old tree), the objects holding the hot code, binaries or benchmark drivers with their run commands and metrics, launcher and ranks × threads, machine (core layout), constraints (who may build or run, how long benchmarks may take, whether to ask first), and the focus functions or pipeline stages with the callees each may call out of line.
 - **Project side:** keep that context in a "Hot path analysis" section of the project's CLAUDE.md (paths, drivers, focus functions, default A/B, pinning), plus the few rules that must hold even when the skill is not opened (same-session interleaved A/B, object diff before timing, ask before long benchmarks). General method stays in the skill, not in project files.
@@ -29,6 +29,7 @@ These limits apply to every agent launch, whatever its type: the custom agents (
 - IMPORTANT set the reasoning effort explicitly on every launch (the Agent tool's `effort`, or `opts.effort` of `agent()` in a workflow).
 - IMPORTANT effort never above the main session's current effort (`low` < `medium` < `high` < `xhigh` < `max`; if unknown, `medium` or lower). The same cap applies to the level passed to `/code-review`; use `max` or `ultra` only when the user explicitly asks.
 - IMPORTANT model never larger than the main session's model (`haiku` < `sonnet` < `opus`; for any other model name, ask first). Leaving `model` unset uses the agent definition's model or the session's, which stays within the cap; set it only to pick a smaller model or to match the main session for an agent type whose built-in default is smaller, when the task needs it.
+- `settings.json` sets `CLAUDE_CODE_SUBAGENT_MODEL=sonnet`, which may override the inherited and definition models: check it before relying on "unset (inherited)". The session effort is `effortLevel` in `settings.json`.
 - Raising either above the cap needs the user's request; ask instead of raising.
 - Defaults:
 
