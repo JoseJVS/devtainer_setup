@@ -33,6 +33,7 @@ alias mki="make -j $(nproc) && make install"
 alias sedtree="sed -e 's;[^/]*/; /;g;s;/ ;    ;g;s;^ /$;.;;s; /;|-- ;g'"
 
 # Hombrew installed software
+alias buu="brew update && brew upgrade"
 alias vim="nvim"
 alias vimdiff="nvim -d"
 alias lg="lazygit"
