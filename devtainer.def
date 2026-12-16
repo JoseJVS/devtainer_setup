@@ -63,7 +63,8 @@ From: nvidia/cuda:13.5.0-devel-ubuntu26.04
         less \
         file \
         procps \
-        sudo
+        sudo \
+        poppler-utils
 
     # Check installed packages
     apt-get check
