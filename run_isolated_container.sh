@@ -8,14 +8,13 @@ apptainer_image="$apptainer_root/$apptainer_name.sif"
 apptainer_state="$apptainer_root/state/$apptainer_name"
 
 software="$apptainer_state/software"
-overlay="$apptainer_state/overlay"
 home="$apptainer_state/home"
 data="$apptainer_state/data"
 work="$apptainer_state/work"
 tmp="$apptainer_state/tmp"
 home_name="$home/$apptainer_name"
 
-mkdir -pv "$software" "$overlay" "$home" "$data" "$work" "$tmp" "$home_name"
+mkdir -pv "$software" "$home" "$data" "$work" "$tmp" "$home_name"
 
 if [ ! -f "$home_name/.bashrc" ]; then
     cp "$apptainer_root/minimal-bashrc" "$home_name/.bashrc"
@@ -74,7 +73,6 @@ exec env -i \
         --bind "$data:/data:ro" \
         --bind "$software:/software:ro" \
         --bind "/etc/resolv.conf:/etc/resolv.conf:ro" \
-        --overlay "$overlay" \
         --cwd "/home/$apptainer_name" \
         --env TMPDIR=/tmp \
         "${gpu_environment[@]}" \
