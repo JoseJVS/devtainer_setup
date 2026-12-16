@@ -21,8 +21,7 @@
   },
   "outputStyle": "Explanatory",
   "effortLevel": "medium",
-  "ultracode": true,
   "theme": "dark",
   "editorMode": "vim",
-  "verbose": false
+  "skipWorkflowUsageWarning": true
 }
