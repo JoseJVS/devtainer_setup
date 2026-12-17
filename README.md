@@ -80,8 +80,7 @@ brew install \
     btop \
     tree-sitter-cli \
     uv \
-    gh \
-    llvm
+    gh
 ```
 
 #### Installing Ranger
